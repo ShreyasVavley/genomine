@@ -1,16 +1,8 @@
 {
   "name": "GenoMine",
-  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
-  "features": {
-    "ghcr.io/devcontainers/features/java:1": {
-      "version": "17"
-    },
-    "ghcr.io/devcontainers/features/node:1": {
-      "version": "20"
-    },
-    "ghcr.io/devcontainers/features/sshd:1": {
-      "version": "latest"
-    }
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
   },
   "forwardPorts": [8000],
   "portsAttributes": {
@@ -19,6 +11,6 @@
       "onAutoForward": "openBrowser"
     }
   },
-  "postCreateCommand": "pip install --no-cache-dir -r requirements.txt && cd frontend && npm ci && STATIC_EXPORT=1 npm run build && cd .. && python data/generate_genomic_data.py",
-  "postStartCommand": "bash -c 'setsid nohup python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 </dev/null >/tmp/genomine.log 2>&1 &'"
+  "postCreateCommand": "cd frontend && npm ci && STATIC_EXPORT=1 npm run build && cd .. && python data/generate_genomic_data.py",
+  "postStartCommand": "bash -lc 'setsid nohup python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 </dev/null >/tmp/genomine.log 2>&1 &'"
 }
