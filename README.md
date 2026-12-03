@@ -1,3 +1,13 @@
+---
+title: GenoMine
+emoji: 🧬
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # GenoMine — Distributed Genomics Association Rule Mining Engine
 
 A distributed Big Data association rule mining platform built with **Apache Spark (PySpark)**, **FastAPI**, and **Next.js 14 (TypeScript + Tailwind CSS)** to discover statistically significant co-occurring genomic mutations, expression states, and clinical phenotype associations across large patient cohorts.
@@ -14,6 +24,8 @@ A distributed Big Data association rule mining platform built with **Apache Spar
 ├── backend/
 │   └── main.py                        # FastAPI server for dataset generation, upload, mining & CSV/JSON export
 ├── frontend/                          # Next.js 14 App Router ("Midnight Obsidian" UI + Recharts)
+├── Dockerfile
+├── render.yaml
 ├── requirements.txt
 └── README.md
 ```
@@ -48,10 +60,9 @@ npm run dev
 Open **http://localhost:3000** (or **http://127.0.0.1:3000**) in your browser.
 API interactive documentation is available at **http://127.0.0.1:8000/docs**.
 
-## Production Deployment (Docker & Render)
+## Production Deployment (Hugging Face Spaces Free 16 GB / Docker / Render)
 
-The repository includes a multi-stage `Dockerfile` (Node 20 static export + Python 3.11 + OpenJDK 17 + PySpark + FastAPI) and `render.yaml` Blueprint.
-
+- **Hugging Face Spaces (16 GB RAM Free, `$0`, no credit card):** Create a Docker Space using this repository (`sdk: docker`, `app_port: 8000`).
 - **Single-container Docker run:**
 ```bash
 docker build -t genomine .
