@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: genomine
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPARK_DRIVER_MEMORY
+        value: 1024m
+      - key: SPARK_SHUFFLE_PARTITIONS
+        value: "4"
+      - key: SPARK_UI_ENABLED
+        value: "false"
+      - key: SPARK_MASTER
+        value: local[2]
